@@ -5,7 +5,9 @@
 
 Retro Hub is a launcher made for the couch. Your classic games, your streaming apps, a web browser and a file manager, all on one screen and all driven by a gamepad or a TV remote. It's light (about 30 MB, PSP emulator included) and smooth even on old sticks and those square Android boxes. It runs on Android 5.0 and up, on TVs and on phones.
 
-![Retro Hub home screen](screenshots/home.png)
+![Retro Hub: home screen, Nintendo ALL tab, PlayStation ALL tab and Settings](screenshots/overview.png)
+
+*Home screen · Nintendo (ALL tab) · PlayStation (ALL tab) · Settings. The games and box art shown are made-up samples.*
 
 ## What's inside
 
@@ -41,10 +43,6 @@ Retro Hub is a launcher made for the couch. Your classic games, your streaming a
 - 📱 **Phones too.**
   Touch controls that hide when a gamepad is connected, and split screen for clip-on controllers.
 
-<p>
-<img src="screenshots/emulators.png" width="49%"> <img src="screenshots/controllers.png" width="49%">
-<img src="screenshots/device-apps.png" width="49%"> <img src="screenshots/files.png" width="49%">
-</p>
 
 ## Install
 
