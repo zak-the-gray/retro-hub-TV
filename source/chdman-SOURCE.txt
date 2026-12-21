@@ -1,0 +1,26 @@
+chdman for Android, as shipped in Retro Hub (libchdman.so is the chdman program, renamed so Android installs it).
+
+Source: https://github.com/CharlesThobe/chdman commit 64e7213902c24e02f44ff9c3cf66ac8c4a8fdc05 (MAME 0.238 chdman), full copy in chdman-src.tar.gz.
+Built with Android NDK r27c, platform android-24, for armeabi-v7a and arm64-v8a:
+  cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake -DANDROID_ABI=<abi> -DANDROID_PLATFORM=android-24 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release -DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON
+  ninja chdman && llvm-strip --strip-unneeded chdman -o libchdman.so
+
+The one change (Android has no separate pthread/util libraries):
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index eb85a99..5ecb56f 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -56,7 +56,11 @@ target_compile_definitions(chdman PRIVATE
+ target_link_libraries(chdman PRIVATE utils expat 7z ocore_sdl zlib flac utf8proc)
+ 
+ if(UNIX)
+-target_link_libraries(chdman PRIVATE pthread util)
++if(ANDROID)
++  target_link_libraries(chdman PRIVATE)
++else()
++  target_link_libraries(chdman PRIVATE pthread util)
++endif()
+ elseif(WIN32)
+ target_link_libraries(chdman PRIVATE utils) #circular dependency bs Windows only.
+ target_link_libraries(chdman PRIVATE
